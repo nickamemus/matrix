@@ -1,0 +1,95 @@
+Alpine
+
+setup-alpine
+
+
+auto eth0
+iface eth0 inet static
+    address 172.21.0.10
+    netmask 255.255.255.0
+    gateway 172.21.0.1
+
+
+Adduser for sudo:
+adduser nick
+
+add nick to sudoers:
+
+
+
+
+
+
+add static route on router to 172 virtual lan
+
+
+
+
+Enable and start ssh:
+
+rc-update add sshd default
+rc-service sshd start
+
+Check if running:
+rc-service sshd status
+
+
+
+
+install sudo:
+NEEDS COMMUNITY URL, DEFAULT COMMENTED OUT
+
+apk add sudo
+
+
+network setup 
+ip link set eth0 up
+
+
+statiuc IP on 172 netowrkk
+
+ip addr flush dev eth0
+ip addr add 172.21.0.10/24 dev eth0
+ip link set eth0 up
+
+ip addr show eth0
+
+
+
+
+ALPINE PERSISTENT NETWORK
+vi /etc/network/interfaces
+
+Configure the network interface
+auto eth0
+iface eth0 inet static
+    address 172.21.0.10
+    netmask 255.255.255.0
+    gateway 172.21.0.1
+
+Configure persistent DNS
+vi /etc/resolv.conf
+nameserver 1.1.1.1
+nameserver 9.9.9.9
+
+Enable networking at boot
+rc-update add networking boot
+Restart networking
+rc-service networking restart
+
+
+verify:
+ip addr show eth0
+ip route
+cat /etc/resolv.conf
+
+test:
+ping -c 4 172.21.0.1
+ping -c 4 1.1.1.1
+ping -c 4 google.com
+
+UPDATE RPOS:
+setup-apkrepos
+
+
+
