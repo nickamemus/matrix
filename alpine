@@ -2,13 +2,11 @@ Alpine
 
 setup-alpine
 
-
 auto eth0
 iface eth0 inet static
     address 172.21.0.10
     netmask 255.255.255.0
     gateway 172.21.0.1
-
 
 Adduser for sudo:
 adduser nick
@@ -16,13 +14,7 @@ adduser nick
 add nick to sudoers:
 
 
-
-
-
-
 add static route on router to 172 virtual lan
-
-
 
 
 Enable and start ssh:
@@ -32,8 +24,6 @@ rc-service sshd start
 
 Check if running:
 rc-service sshd status
-
-
 
 
 install sudo:
@@ -55,8 +45,6 @@ ip link set eth0 up
 ip addr show eth0
 
 
-
-
 ALPINE PERSISTENT NETWORK
 vi /etc/network/interfaces
 
@@ -76,7 +64,6 @@ Enable networking at boot
 rc-update add networking boot
 Restart networking
 rc-service networking restart
-
 
 verify:
 ip addr show eth0
