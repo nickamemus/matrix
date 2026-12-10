@@ -168,7 +168,7 @@ cat > "$INSTALL_DIR/Caddyfile" <<EOF
 ${DOMAIN} {
 
     encode gzip
-
+	tls internal
     reverse_proxy synapse:8008
 
     header {
