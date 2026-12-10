@@ -10,7 +10,7 @@ DOMAIN=matrix.technteach.net
 ADMIN_USER=admin
 ADMIN_PASS=binglebong
 
-INSTALL_DIR="/opt/matrix"
+INSTALL_DIR="/etc/opt/matrix"
 DATA_DIR="$INSTALL_DIR/data"
 DB_DIR="$INSTALL_DIR/postgres"
 CADDY_DIR="$INSTALL_DIR/caddy"
