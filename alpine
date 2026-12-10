@@ -12,6 +12,12 @@ Adduser for sudo:
 adduser nick
 
 add nick to sudoers:
+addgroup nick wheel
+
+visudo
+
+remove "#"
+# %wheel ALL=(ALL:ALL) ALL
 
 
 add static route on router to 172 virtual lan
