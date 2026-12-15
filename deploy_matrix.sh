@@ -105,6 +105,9 @@ config_path = Path("$DATA_DIR/homeserver.yaml")
 with open(config_path, "r") as f:
 	config = yaml.safe_load(f)
 
+# Public URL used by Matrix clients
+config["public_baseurl"] = "https://${DOMAIN}/"
+
 #
 
 # Replace SQLite with PostgreSQL
