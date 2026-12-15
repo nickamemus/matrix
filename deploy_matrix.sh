@@ -171,9 +171,14 @@ cat > "$CADDY_DIR/Caddyfile" <<EOF
 }
 
 ${DOMAIN} {
-
     encode gzip
-	tls internal
+    tls internal
+
+    respond /.well-known/matrix/client `{"m.homeserver":{"base_url":"https://${DOMAIN}"}}` 200 {
+        header Content-Type application/json
+        header Access-Control-Allow-Origin *
+    }
+
     reverse_proxy synapse:8008
 
     header {
