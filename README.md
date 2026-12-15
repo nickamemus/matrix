@@ -105,11 +105,11 @@ docker rmi -f $(sudo docker images -aq)
 
 Remove Unused Networks 
 
-docker network prune -f 
+sudo docker network prune -f 
 
 Remove Unused Docker Volumes
 
-docker volume prune -a -f 
+sudo docker volume prune -a -f 
 
 
 
