@@ -91,18 +91,18 @@ PostgreSQL
 TEST FROM INSIDE CONTAINER: docker exec matrix-synapse curl http://localhost:8008/_matrix/client/versions, docker exec matrix-synapse wget -qO- http://localhost:8008/_matrix/client/versions
 
 
-Stop All
-docker stop $(docker ps -aq)
-Remove All
-docker rm -f $(docker ps -aq)
-Remove All Images
-docker rmi -f $(docker images -aq)
+Stop All 
+docker stop $(docker ps -aq) 
+Remove All 
+docker rm -f $(docker ps -aq) 
+Remove All Images 
+docker rmi -f $(docker images -aq) 
 
-Remove Unused Networks
-docker network prune -f
+Remove Unused Networks 
+docker network prune -f 
 
 Remove Unused Docker Volumes
-docker volume prune -a -f
+docker volume prune -a -f 
 
 
 
