@@ -93,15 +93,15 @@ TEST FROM INSIDE CONTAINER: docker exec matrix-synapse curl http://localhost:800
 
 Stop All 
 
-docker stop $(docker ps -aq) 
+docker stop $(sudo docker ps -aq) 
 
 Remove All 
 
-docker rm -f $(docker ps -aq) 
+docker rm -f $(sudo docker ps -aq) 
 
 Remove All Images 
 
-docker rmi -f $(docker images -aq) 
+docker rmi -f $(sudo docker images -aq) 
 
 Remove Unused Networks 
 
