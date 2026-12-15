@@ -67,7 +67,9 @@ fi
 echo "[+] Resetting Synapse data and configuration directory..."
 
 rm -rf "$DATA_DIR"
-mkdir -p "$DATA_DIR"
+rm -rf "$DB_DIR"
+rm -rf "$CADDY_DIR"
+rm -rf "$DB_DIR"
 
 echo "[+] Creating directories..."
 
@@ -160,7 +162,7 @@ EOF
 
 echo "[+] Creating Caddy configuration..."
 
-cat > "$INSTALL_DIR/Caddyfile" <<EOF
+cat > "$CADDY_DIR/Caddyfile" <<EOF
 {
     email admin@${DOMAIN}
 }
