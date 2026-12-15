@@ -276,12 +276,17 @@ cd "$INSTALL_DIR"
 docker compose up -d
 
 ############################################
-# WAIT FOR STARTUP
+# WAIT FOR SYNAPSE
 ############################################
 
-echo "[+] Waiting for Synapse startup..."
+echo "[+] Waiting for Synapse API..."
 
-sleep 15
+until docker exec matrix-synapse curl -fsS \
+    http://localhost:8008/_matrix/client/versions >/dev/null; do
+    sleep 3
+done
+
+echo "[+] Synapse is ready."
 
 ############################################
 # CREATE ADMIN USER
@@ -289,7 +294,12 @@ sleep 15
 
 echo "[+] Creating admin user..."
 
-docker exec matrix-synapse register_new_matrix_user -u "$ADMIN_USER" -p "$ADMIN_PASS" -a -c /data/homeserver.yaml http://localhost:8008 || true
+docker exec matrix-synapse register_new_matrix_user \
+    -u "$ADMIN_USER" \
+    -p "$ADMIN_PASS" \
+    -a \
+    -c /data/homeserver.yaml \
+    http://localhost:8008
 
 ############################################
 # COMPLETE
