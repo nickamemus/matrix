@@ -250,7 +250,8 @@ services:
       - "443:443"
 
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile
+      - volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile
       - caddy_data:/data
       - caddy_config:/config
 
