@@ -92,16 +92,23 @@ TEST FROM INSIDE CONTAINER: docker exec matrix-synapse curl http://localhost:800
 
 
 Stop All 
+
 docker stop $(docker ps -aq) 
+
 Remove All 
+
 docker rm -f $(docker ps -aq) 
+
 Remove All Images 
+
 docker rmi -f $(docker images -aq) 
 
 Remove Unused Networks 
+
 docker network prune -f 
 
 Remove Unused Docker Volumes
+
 docker volume prune -a -f 
 
 
